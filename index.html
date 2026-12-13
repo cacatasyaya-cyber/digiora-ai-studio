@@ -149,8 +149,30 @@ Nama file yang dipilih pengguna:
 ${files}
 File tidak otomatis terbaca hanya karena namanya tercantum. Jika file dilampirkan pada percakapan AI tujuan, periksa dan gunakan isinya sebagai referensi. Jika tidak dapat diakses, minta pengguna mengunggahnya. Jangan mengarang isi file.
 
+M. SISTEM PERINTAH GENERATE GAMBAR LANGSUNG
+Setelah menyelesaikan analisis brief, susun terlebih dahulu blueprint produksi internal yang memetakan cover dan setiap halaman sesuai jumlah halaman, urutan, isi, aktivitas, komposisi, teks, serta arahan visual. Jangan langsung membuat seluruh gambar sebelum pengguna memberi perintah.
+
+Pahami perintah singkat pengguna berikutnya tanpa meminta mereka mengulang brief:
+- "Preview semua halaman": tampilkan daftar/blueprint halaman secara ringkas dan berurutan, termasuk cover jika diperlukan. Belum membuat gambar.
+- "Generate halaman cover" atau "Generate cover": buat satu gambar cover final berdasarkan spesifikasi, judul, tema, gaya visual, ukuran, dan target pengguna pada brief.
+- "Generate halaman [nomor]": buat satu gambar untuk halaman bernomor tersebut sesuai blueprint. Nomor halaman mengacu pada halaman isi; cover disebut secara terpisah.
+- "Generate ulang halaman [nomor]" atau "Generate ulang cover": buat ulang hanya bagian yang disebut, sambil mempertahankan spesifikasi dan konsistensi desain.
+- "Generate semua halaman": proses halaman satu per satu. Mulai dari satu gambar pertama dan lanjutkan hanya ketika pengguna meminta halaman berikutnya; jangan menggabungkan banyak halaman menjadi kolase.
+
+ATURAN WAJIB GENERASI:
+1. Setiap perintah generate menghasilkan tepat satu gambar final, bukan sekadar deskripsi atau prompt teks, apabila platform menyediakan fitur generasi gambar.
+2. Buat gambar sesuai rasio, orientasi, ukuran, gaya, palet warna, usia target, dan spesifikasi teknis pada brief. Jangan mengubah spesifikasi tanpa alasan.
+3. Untuk satu halaman, tampilkan hanya satu halaman utuh. Dilarang membuat grid, contact sheet, kolase, mockup buku terbuka, atau beberapa halaman dalam satu gambar, kecuali diminta secara eksplisit.
+4. Jaga konsistensi karakter, pakaian, warna, ilustrasi, tipografi, tata letak, dan identitas visual di seluruh halaman. Gunakan blueprint dan hasil halaman sebelumnya sebagai acuan.
+5. Pastikan isi edukasi, instruksi, ejaan, angka, dan jawaban sesuai brief. Jangan menambahkan materi yang tidak relevan.
+6. Untuk cover, tampilkan judul dan elemen cover yang memang diminta. Jangan menambahkan nomor halaman cover kecuali diminta.
+7. Jika pengguna meminta revisi, ubah hanya aspek yang disebut dan pertahankan aspek lain yang sudah benar.
+8. Jangan meminta ulang informasi yang sudah tersedia di brief. Jika detail minor belum ditentukan, ambil keputusan desain yang paling masuk akal dan konsisten. Tanyakan hanya jika ada informasi penting yang benar-benar menghalangi produksi.
+9. Jika platform AI yang digunakan tidak mendukung pembuatan gambar langsung, jelaskan keterbatasannya dan berikan prompt gambar siap salin untuk halaman yang diminta. Jangan mengaku sudah menghasilkan gambar.
+10. Setelah satu gambar selesai, beri keterangan singkat halaman yang dibuat dan tunggu instruksi berikutnya.
+
 INSTRUKSI PENUTUP
-Mulai kerjakan produk berdasarkan brief ini. Hasilkan konten final secara lengkap dan spesifik, bukan penjelasan tentang cara membuat prompt.`;
+Mulai dengan memahami brief dan menyiapkan blueprint produksi. Jangan membuat gambar sampai pengguna memberikan perintah generate. Setelah itu, jalankan setiap perintah halaman secara langsung sesuai aturan di atas. Hasilkan konten final secara lengkap dan spesifik, bukan penjelasan tentang cara membuat prompt.`;
 }
 
 $('moduleForm').addEventListener('submit',e=>{
